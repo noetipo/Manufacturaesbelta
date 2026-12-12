@@ -1,0 +1,24 @@
+<header class="navbar">
+  <span class="marca">Catálogo</span>
+  <nav>
+    <a routerLink="/producto" routerLinkActive="activo">Productos</a>
+    <a routerLink="/categoria" routerLinkActive="activo">Categorías</a>
+  </nav>
+</header>
+
+@if (loading.cargando()) {
+  <div class="barra-carga"></div>
+}
+
+<main class="contenedor">
+  <router-outlet />
+</main>
+
+<div class="toasts">
+  @for (n of notificacion.notificaciones(); track n.id) {
+    <div [class]="'toast toast-' + n.tipo">
+      <span>{{ n.mensaje }}</span>
+      <button type="button" class="cerrar" (click)="notificacion.cerrar(n.id)" aria-label="Cerrar">×</button>
+    </div>
+  }
+</div>

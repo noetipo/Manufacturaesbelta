@@ -1,0 +1,74 @@
+<h1>Productos</h1>
+
+<section class="tarjeta">
+  <h2>{{ editandoId() === null ? 'Nuevo producto' : 'Editar producto #' + editandoId() }}</h2>
+  <form [formGroup]="form" (ngSubmit)="guardar()" class="formulario">
+    <label>
+      Nombre
+      <input type="text" formControlName="nombre" placeholder="Ej. Agua mineral" />
+      @if (form.controls.nombre.touched && form.controls.nombre.invalid) {
+        <small class="error">El nombre es obligatorio (máx. 100 caracteres).</small>
+      }
+    </label>
+
+    <label>
+      Precio
+      <input type="number" formControlName="precio" min="0" step="0.01" placeholder="0.00" />
+      @if (form.controls.precio.touched && form.controls.precio.invalid) {
+        <small class="error">Ingrese un precio válido (mayor o igual a 0).</small>
+      }
+    </label>
+
+    <label>
+      Categoría
+      <select formControlName="categoriaId">
+        <option [ngValue]="null" disabled>Seleccione una categoría</option>
+        @for (c of categorias(); track c.id) {
+          <option [ngValue]="c.id">{{ c.nombre }}</option>
+        }
+      </select>
+      @if (form.controls.categoriaId.touched && form.controls.categoriaId.invalid) {
+        <small class="error">Seleccione una categoría.</small>
+      }
+    </label>
+
+    <div class="acciones">
+      <button type="submit" class="btn btn-primario">
+        {{ editandoId() === null ? 'Guardar' : 'Actualizar' }}
+      </button>
+      @if (editandoId() !== null) {
+        <button type="button" class="btn" (click)="cancelar()">Cancelar</button>
+      }
+    </div>
+  </form>
+</section>
+
+<section class="tarjeta">
+  <table class="tabla">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Precio</th>
+        <th>Categoría</th>
+        <th class="col-acciones">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (p of productos(); track p.id) {
+        <tr [class.seleccionada]="editandoId() === p.id">
+          <td>{{ p.id }}</td>
+          <td>{{ p.nombre }}</td>
+          <td>{{ p.precio | currency: 'PEN' : 'S/ ' }}</td>
+          <td>{{ nombreCategoria(p) }}</td>
+          <td class="col-acciones">
+            <button type="button" class="btn btn-chico" (click)="editar(p)">Editar</button>
+            <button type="button" class="btn btn-chico btn-peligro" (click)="eliminar(p)">Eliminar</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr><td colspan="5" class="vacio">No hay productos registrados.</td></tr>
+      }
+    </tbody>
+  </table>
+</section>
